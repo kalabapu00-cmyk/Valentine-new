@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: #000;
+        }
+
+        /* Background Slideshow */
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 0.6; /* Dimmed to make text readable */
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 80%);
+            z-index: 0;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            max-width: 90%;
+            width: 450px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-valentine {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #no-btn {
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #success-msg {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Photo Slideshow -->
+    <div class="slideshow" id="slideshow">
+        <div class="slide active" style="background-image: url('1000164346.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164349.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164364.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164373.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164376.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164385.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164388.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164391.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164394.jpg')"></div>
+        <div class="slide" style="background-image: url('1000164822.jpg')"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Main Card -->
+    <div class="content-card" id="main-card">
+        <div id="proposal-ui">
+            <h1 class="text-5xl mb-8">My Dearest,</h1>
+            <p class="text-white text-xl mb-10 leading-relaxed">
+                Every moment with you feels like a beautiful dream. I want to know...
+            </p>
+            <h2 class="text-white text-3xl font-bold mb-12">Will you be my Valentine?</h2>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <button id="yes-btn" class="btn-valentine bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-10 rounded-full text-xl shadow-lg">
+                    Yes! ❤️
+                </button>
+                <button id="no-btn" class="btn-valentine bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-10 rounded-full text-xl shadow-lg">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-msg">
+            <h1 class="text-6xl mb-6">Yay! ❤️</h1>
+            <p class="text-white text-2xl">I knew you'd say yes! You've made me the happiest person alive.</p>
+            <div class="mt-8 text-4xl">🌹✨🥂</div>
+        </div>
+    </div>
+
+    <script>
+        // Slideshow Logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 4000);
+
+        // Heart Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // "No" Button Dodging Logic
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Make "Yes" button slightly bigger every time she tries to click "No"
+            const currentScale = parseFloat(yesBtn.style.transform.replace('scale(', '').replace(')', '')) || 1;
+            yesBtn.style.transform = `scale(${currentScale + 0.1})`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // "Yes" Button Click Logic
+        const yesBtnEl = document.getElementById('yes-btn');
+        const proposalUI = document.getElementById('proposal-ui');
+        const successMsg = document.getElementById('success-msg');
+
+        yesBtnEl.addEventListener('click', () => {
+            proposalUI.style.display = 'none';
+            successMsg.style.display = 'block';
+            
+            // Celebration effect: More hearts!
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
+
